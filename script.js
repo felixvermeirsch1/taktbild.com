@@ -9,13 +9,20 @@
 const VIDEOS = [
   { id: "", titel: "Titel des Musikvideos",  kuenstler: "Name · Label",            kategorie: "Musikvideo" },
   { id: "", titel: "Titel des Musikvideos",  kuenstler: "Name · Label",            kategorie: "Musikvideo" },
-  { id: "", titel: "Wettbewerbsvideo",       kuenstler: "Name · Instrument",       kategorie: "Wettbewerb" },
   { id: "", titel: "Konzertmitschnitt",      kuenstler: "Ensemble · Ort",          kategorie: "Konzert" },
   { id: "", titel: "Aftermovie",             kuenstler: "Festival · Jahr",         kategorie: "Kurzfilm" },
   { id: "", titel: "Konzertmitschnitt",      kuenstler: "Name · Ort",              kategorie: "Konzert" },
+  { id: "nzapQRoSoaw", titel: "Schubert/Liszt: Der Wanderer",                  kuenstler: "Bella Schütz · Klavier",        kategorie: "Wettbewerb" },
+  { id: "vx0gi6VdEso", titel: "Schumann: Cellokonzert a-Moll, op. 129 – I. Satz", kuenstler: "Joël Geniet · Violoncello",  kategorie: "Wettbewerb" },
 ];
 
 /* ---------- Videos anzeigen ---------- */
+const KATEGORIE_NAME = {
+  Musikvideo: "Musikvideo",
+  Konzert: "Konzert",
+  Kurzfilm: "Kurzfilm & Trailer",
+  Wettbewerb: "Vorspiel & Wettbewerb",
+};
 const grid = document.getElementById("video-grid");
 
 function escapeHtml(s) {
@@ -42,7 +49,7 @@ VIDEOS.forEach(v => {
         <h3 class="card-title">${escapeHtml(v.titel)}</h3>
         <p class="card-artist">${escapeHtml(v.kuenstler)}</p>
       </div>
-      <span class="card-cat">${escapeHtml(v.kategorie)}</span>
+      <span class="card-cat">${escapeHtml(KATEGORIE_NAME[v.kategorie] || v.kategorie)}</span>
     </figcaption>`;
   grid.appendChild(card);
 });
