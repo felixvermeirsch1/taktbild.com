@@ -13,10 +13,9 @@ const VIDEOS = [
   { id: "auLwNxixJoo", titel: "Chopin: Nocturne op. 9 Nr. 2",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
   { id: "-7KdBwsf9rw", titel: "Brahms: Rhapsodie Es-Dur, op. 119 Nr. 4",       kuenstler: "Dmytro Choni · Klavier",        kategorie: "Musikvideo" },
   { id: "-M1cmArfOi8", titel: "The Photographer",                              kuenstler: "Jean Felicien",                kategorie: "Musikvideo" },
-  { id: "", titel: "Konzertmitschnitt",      kuenstler: "Ensemble · Ort",          kategorie: "Konzert" },
+  { id: "k4znU0gKCjI", titel: "Gershwin: Rhapsody in Blue",                    kuenstler: "Dominik Wagner & Polina Sasko", kategorie: "Konzert" },
   { id: "d_ErIOPp2qg", titel: "Chapters – A Double Bass Story",               kuenstler: "Dominik Wagner & Lauma Skride · Album-Trailer", kategorie: "Kurzfilm" },
   { id: "U15xyR_-dGA", titel: "Tara Festival 2025",                            kuenstler: "Aftermovie",                   kategorie: "Kurzfilm" },
-  { id: "", titel: "Konzertmitschnitt",      kuenstler: "Name · Ort",              kategorie: "Konzert" },
   { id: "nzapQRoSoaw", titel: "Schubert/Liszt: Der Wanderer",                  kuenstler: "Bella Schütz · Klavier",        kategorie: "Wettbewerb" },
   { id: "vx0gi6VdEso", titel: "Schumann: Cellokonzert a-Moll, op. 129 – I. Satz", kuenstler: "Joël Geniet · Violoncello",  kategorie: "Wettbewerb" },
 ];
