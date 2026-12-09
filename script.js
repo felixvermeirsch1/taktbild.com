@@ -4,15 +4,15 @@
    id:        die YouTube-Video-ID (der Teil nach "v=" im Link)
               z. B. https://www.youtube.com/watch?v=dQw4w9WgXcQ
                                                     ^^^^^^^^^^^ das ist die ID
-   kategorie: "Musikvideo", "Wettbewerb", "Konzert" oder "Kurzfilm"
+   kategorie: "Musikvideo", "Konzert", "Kurzfilm" oder "Probespiel"
    ========================================================== */
 const VIDEOS = [
   { id: "", titel: "Titel des Musikvideos",  kuenstler: "Name · Label",            kategorie: "Musikvideo" },
   { id: "", titel: "Titel des Musikvideos",  kuenstler: "Name · Label",            kategorie: "Musikvideo" },
-  { id: "", titel: "Wettbewerbsvideo",       kuenstler: "Name · Instrument",       kategorie: "Wettbewerb" },
   { id: "", titel: "Konzertmitschnitt",      kuenstler: "Ensemble · Ort",          kategorie: "Konzert" },
   { id: "", titel: "Aftermovie",             kuenstler: "Festival · Jahr",         kategorie: "Kurzfilm" },
   { id: "", titel: "Konzertmitschnitt",      kuenstler: "Name · Ort",              kategorie: "Konzert" },
+  { id: "", titel: "Probespielvideo",        kuenstler: "Name · Instrument",       kategorie: "Probespiel" },
 ];
 
 /* ---------- Videos anzeigen ---------- */

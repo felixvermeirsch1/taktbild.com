@@ -457,3 +457,4 @@ a { color: inherit; }
 
 /* Hero: Inhalt auf volle Breite */
 .hero > .wrap { width: 100%; }
+.h3-note { font-family: var(--sans); font-size: 0.5em; letter-spacing: 0.04em; color: var(--muted); vertical-align: 0.25em; white-space: nowrap; }
