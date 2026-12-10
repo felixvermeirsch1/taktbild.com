@@ -468,3 +468,22 @@ a { color: inherit; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* ---------- Sprachumschalter ---------- */
+.site-header .nav { margin-left: auto; }
+.lang-switch {
+  display: flex;
+  margin-left: clamp(16px, 2.4vw, 34px);
+  border: 1.5px solid var(--ink);
+}
+.lang-switch a {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  padding: 6px 9px;
+  line-height: 1;
+  transition: background .2s, color .2s;
+}
+.lang-switch a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.lang-switch a:not([aria-current="page"]):hover { color: var(--accent); }

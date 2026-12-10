@@ -5,29 +5,44 @@
               z. B. https://www.youtube.com/watch?v=dQw4w9WgXcQ
                                                     ^^^^^^^^^^^ das ist die ID
    kategorie: "Musikvideo", "Wettbewerb", "Konzert" oder "Kurzfilm"
+   titel_en / kuenstler_en: optional, englische Fassung für /en/
    ========================================================== */
 const VIDEOS = [
   { id: "iLgMAPz6ovI", titel: "Ascending",                                     kuenstler: "Dominik Wagner",                kategorie: "Musikvideo" },
   { id: "JVwez0vWPhE", titel: "Mancini & Mercer: Moon River",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
   { id: "uBRQA8v3UAk", titel: "Max Richter: Mercy",                            kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
-  { id: "auLwNxixJoo", titel: "Chopin: Nocturne op. 9 Nr. 2",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
-  { id: "rZXsuTHanpM", titel: "Bach: Suite Nr. 1, BWV 1007 – Prélude",        kuenstler: "Dominik Wagner",                kategorie: "Musikvideo" },
-  { id: "-7KdBwsf9rw", titel: "Brahms: Rhapsodie Es-Dur, op. 119 Nr. 4",       kuenstler: "Dmytro Choni · Klavier",        kategorie: "Musikvideo" },
+  { id: "auLwNxixJoo", titel: "Chopin: Nocturne op. 9 Nr. 2",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo", titel_en: "Chopin: Nocturne Op. 9 No. 2" },
+  { id: "rZXsuTHanpM", titel: "Bach: Suite Nr. 1, BWV 1007 – Prélude",        kuenstler: "Dominik Wagner",                kategorie: "Musikvideo", titel_en: "Bach: Suite No. 1, BWV 1007 – Prélude" },
+  { id: "-7KdBwsf9rw", titel: "Brahms: Rhapsodie Es-Dur, op. 119 Nr. 4",       kuenstler: "Dmytro Choni · Klavier",        kategorie: "Musikvideo", titel_en: "Brahms: Rhapsody in E-flat major, Op. 119 No. 4", kuenstler_en: "Dmytro Choni · Piano" },
   { id: "-M1cmArfOi8", titel: "The Photographer",                              kuenstler: "Jean Felicien",                kategorie: "Musikvideo" },
   { id: "k4znU0gKCjI", titel: "Gershwin: Rhapsody in Blue",                    kuenstler: "Dominik Wagner & Polina Sasko", kategorie: "Konzert" },
-  { id: "d_ErIOPp2qg", titel: "Chapters – A Double Bass Story",               kuenstler: "Dominik Wagner & Lauma Skride · Album-Trailer", kategorie: "Kurzfilm" },
+  { id: "d_ErIOPp2qg", titel: "Chapters – A Double Bass Story",               kuenstler: "Dominik Wagner & Lauma Skride · Album-Trailer", kategorie: "Kurzfilm", kuenstler_en: "Dominik Wagner & Lauma Skride · Album trailer" },
   { id: "U15xyR_-dGA", titel: "Tara Festival 2025",                            kuenstler: "Aftermovie",                   kategorie: "Kurzfilm" },
-  { id: "nzapQRoSoaw", titel: "Schubert/Liszt: Der Wanderer",                  kuenstler: "Bella Schütz · Klavier",        kategorie: "Wettbewerb" },
-  { id: "vx0gi6VdEso", titel: "Schumann: Cellokonzert a-Moll, op. 129 – I. Satz", kuenstler: "Joël Geniet · Violoncello",  kategorie: "Wettbewerb" },
+  { id: "nzapQRoSoaw", titel: "Schubert/Liszt: Der Wanderer",                  kuenstler: "Bella Schütz · Klavier",        kategorie: "Wettbewerb", kuenstler_en: "Bella Schütz · Piano" },
+  { id: "vx0gi6VdEso", titel: "Schumann: Cellokonzert a-Moll, op. 129 – I. Satz", kuenstler: "Joël Geniet · Violoncello",  kategorie: "Wettbewerb", titel_en: "Schumann: Cello Concerto in A minor, Op. 129 – I", kuenstler_en: "Joël Geniet · Cello" },
 ];
 
-/* ---------- Videos anzeigen ---------- */
-const KATEGORIE_NAME = {
-  Musikvideo: "Musikvideo",
-  Konzert: "Konzert",
-  Kurzfilm: "Kurzfilm & Trailer",
-  Wettbewerb: "Vorspiel & Wettbewerb",
+/* ---------- Sprache ---------- */
+const EN = document.documentElement.lang === "en";
+const T = EN ? {
+  cat: { Musikvideo: "Music video", Konzert: "Concert", Kurzfilm: "Short film & trailer", Wettbewerb: "Audition & competition" },
+  play: "Play video", soon: "Video coming soon",
+  missing: "Please fill in the highlighted fields.",
+  sending: "Sending …",
+  thanks: "Thank you! Your enquiry has arrived. I will be in touch shortly.",
+  fail: 'Something went wrong. Please write to me directly at <a href="mailto:hallo@taktbild.com">hallo@taktbild.com</a>.',
+  subject: "Enquiry (EN)",
+} : {
+  cat: { Musikvideo: "Musikvideo", Konzert: "Konzert", Kurzfilm: "Kurzfilm & Trailer", Wettbewerb: "Vorspiel & Wettbewerb" },
+  play: "Video abspielen", soon: "Video folgt",
+  missing: "Bitte füllen Sie die markierten Felder aus.",
+  sending: "Wird gesendet …",
+  thanks: "Danke! Ihre Anfrage ist angekommen. Ich melde mich in Kürze.",
+  fail: 'Das hat leider nicht geklappt. Schreiben Sie mir gern direkt an <a href="mailto:hallo@taktbild.com">hallo@taktbild.com</a>.',
+  subject: "Anfrage",
 };
+
+/* ---------- Videos anzeigen ---------- */
 const grid = document.getElementById("video-grid");
 
 function escapeHtml(s) {
@@ -35,26 +50,28 @@ function escapeHtml(s) {
 }
 
 VIDEOS.forEach(v => {
+  const titel = (EN && v.titel_en) || v.titel;
+  const kuenstler = (EN && v.kuenstler_en) || v.kuenstler;
   const card = document.createElement("figure");
   card.className = "card reveal";
   card.dataset.kategorie = v.kategorie;
 
   const hasVideo = v.id && v.id.trim() !== "";
   const player = hasVideo
-    ? `<button class="player" data-id="${escapeHtml(v.id)}" aria-label="Video abspielen: ${escapeHtml(v.titel)}">
+    ? `<button class="player" data-id="${escapeHtml(v.id)}" aria-label="${T.play}: ${escapeHtml(titel)}">
          <img src="https://i.ytimg.com/vi/${escapeHtml(v.id)}/hqdefault.jpg" alt="" loading="lazy">
          <span class="play" aria-hidden="true"></span>
        </button>`
-    : `<div class="player is-empty"><span>Video folgt</span></div>`;
+    : `<div class="player is-empty"><span>${T.soon}</span></div>`;
 
   card.innerHTML = `
     ${player}
     <figcaption class="card-meta">
       <div>
-        <h3 class="card-title">${escapeHtml(v.titel)}</h3>
-        <p class="card-artist">${escapeHtml(v.kuenstler)}</p>
+        <h3 class="card-title">${escapeHtml(titel)}</h3>
+        <p class="card-artist">${escapeHtml(kuenstler)}</p>
       </div>
-      <span class="card-cat">${escapeHtml(KATEGORIE_NAME[v.kategorie] || v.kategorie)}</span>
+      <span class="card-cat">${escapeHtml(T.cat[v.kategorie] || v.kategorie)}</span>
     </figcaption>`;
   grid.appendChild(card);
 });
@@ -111,18 +128,18 @@ form.addEventListener("submit", async e => {
     if (!valid) ok = false;
   });
   if (!ok) {
-    statusEl.textContent = "Bitte füllen Sie die markierten Felder aus.";
+    statusEl.textContent = T.missing;
     statusEl.classList.add("err");
     return;
   }
 
   const data = Object.fromEntries(new FormData(form));
   if (data.botcheck) return; // Spam
-  data.subject = `Anfrage: ${data.projekt} – ${data.name}`;
+  data.subject = `${T.subject}: ${data.projekt} – ${data.name}`;
 
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
-  statusEl.textContent = "Wird gesendet …";
+  statusEl.textContent = T.sending;
 
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
@@ -133,13 +150,13 @@ form.addEventListener("submit", async e => {
     const json = await res.json();
     if (json.success) {
       form.reset();
-      statusEl.textContent = "Danke! Ihre Anfrage ist angekommen. Ich melde mich in Kürze.";
+      statusEl.textContent = T.thanks;
       statusEl.classList.add("ok");
     } else {
       throw new Error(json.message);
     }
   } catch (err) {
-    statusEl.innerHTML = 'Das hat leider nicht geklappt. Schreiben Sie mir gern direkt an <a href="mailto:hallo@taktbild.com">hallo@taktbild.com</a>.';
+    statusEl.innerHTML = T.fail;
     statusEl.classList.add("err");
   } finally {
     button.disabled = false;
