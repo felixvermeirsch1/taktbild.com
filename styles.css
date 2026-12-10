@@ -457,3 +457,14 @@ a { color: inherit; }
 
 /* Hero: Inhalt auf volle Breite */
 .hero > .wrap { width: 100%; }
+.price {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 5px 12px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
