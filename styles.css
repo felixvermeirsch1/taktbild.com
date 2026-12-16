@@ -491,3 +491,22 @@ a { color: inherit; }
 /* ---------- Zeichen neben dem Logo oben links ---------- */
 .site-header .logo { display: inline-flex; align-items: center; gap: 10px; }
 .logo-mark { width: 30px; height: 30px; flex-shrink: 0; }
+
+/* ---------- Notenlinien: Schriftzug steht im System ---------- */
+.staff { display: none; }
+.hero-title { position: relative; z-index: 0; }
+.hero-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0.07em;                     /* Oberkante der Buchstaben */
+  height: calc(0.75em + 1px);      /* bis zur Grundlinie */
+  left: -100vw;
+  right: -100vw;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 0.1875em);
+  pointer-events: none;
+}
+
+/* ---------- Abgerundete Buttons ---------- */
+.btn, .filter { border-radius: 10px; }
+.lang-switch { border-radius: 10px; overflow: hidden; }
