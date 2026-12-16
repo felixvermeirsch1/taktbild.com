@@ -510,3 +510,7 @@ a { color: inherit; }
 /* ---------- Abgerundete Buttons ---------- */
 .btn, .filter { border-radius: 10px; }
 .lang-switch { border-radius: 10px; overflow: hidden; }
+
+/* ---------- Abschnittstitel ohne Buchstaben ---------- */
+.section-head { grid-template-columns: 1fr; }
+.section-note { grid-column: 1; }
