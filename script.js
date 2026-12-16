@@ -9,13 +9,15 @@
    ========================================================== */
 const VIDEOS = [
   { id: "iLgMAPz6ovI", titel: "Ascending",                                     kuenstler: "Dominik Wagner",                kategorie: "Musikvideo" },
+  { id: "U-yLOlLQHe4", titel: "bird’s nest",                                   kuenstler: "nilena",                        kategorie: "Musikvideo" },
   { id: "JVwez0vWPhE", titel: "Mancini & Mercer: Moon River",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
-  { id: "uBRQA8v3UAk", titel: "Max Richter: Mercy",                            kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
-  { id: "auLwNxixJoo", titel: "Chopin: Nocturne op. 9 Nr. 2",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo", titel_en: "Chopin: Nocturne Op. 9 No. 2" },
-  { id: "rZXsuTHanpM", titel: "Bach: Suite Nr. 1, BWV 1007 – Prélude",        kuenstler: "Dominik Wagner",                kategorie: "Musikvideo", titel_en: "Bach: Suite No. 1, BWV 1007 – Prélude" },
   { id: "-7KdBwsf9rw", titel: "Brahms: Rhapsodie Es-Dur, op. 119 Nr. 4",       kuenstler: "Dmytro Choni · Klavier",        kategorie: "Musikvideo", titel_en: "Brahms: Rhapsody in E-flat major, Op. 119 No. 4", kuenstler_en: "Dmytro Choni · Piano" },
+  { id: "uBRQA8v3UAk", titel: "Max Richter: Mercy",                            kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo" },
   { id: "-M1cmArfOi8", titel: "The Photographer",                              kuenstler: "Jean Felicien",                kategorie: "Musikvideo" },
+  { id: "rZXsuTHanpM", titel: "Bach: Suite Nr. 1, BWV 1007 – Prélude",        kuenstler: "Dominik Wagner",                kategorie: "Musikvideo", titel_en: "Bach: Suite No. 1, BWV 1007 – Prélude" },
+  { id: "auLwNxixJoo", titel: "Chopin: Nocturne op. 9 Nr. 2",                  kuenstler: "Dominik Wagner & Lauma Skride", kategorie: "Musikvideo", titel_en: "Chopin: Nocturne Op. 9 No. 2" },
   { id: "k4znU0gKCjI", titel: "Gershwin: Rhapsody in Blue",                    kuenstler: "Dominik Wagner & Polina Sasko", kategorie: "Konzert" },
+  { id: "x5v_DCbJR04", titel: "Fauré: Klavierquartett Nr. 1 c-Moll, op. 15",  kuenstler: "Tara Festival 2025",            kategorie: "Konzert", titel_en: "Fauré: Piano Quartet No. 1 in C minor, Op. 15" },
   { id: "d_ErIOPp2qg", titel: "Chapters – A Double Bass Story",               kuenstler: "Dominik Wagner & Lauma Skride · Album-Trailer", kategorie: "Kurzfilm", kuenstler_en: "Dominik Wagner & Lauma Skride · Album trailer" },
   { id: "U15xyR_-dGA", titel: "Tara Festival 2025",                            kuenstler: "Aftermovie",                   kategorie: "Kurzfilm" },
   { id: "nzapQRoSoaw", titel: "Schubert/Liszt: Der Wanderer",                  kuenstler: "Bella Schütz · Klavier",        kategorie: "Wettbewerb", kuenstler_en: "Bella Schütz · Piano" },
