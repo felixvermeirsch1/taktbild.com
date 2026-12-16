@@ -5,12 +5,12 @@
 :root {
   --paper: #f3f1ec;       /* Notenpapier */
   --paper-tint: #e9e6df;
-  --ink: #131313;         /* Tinte */
+  --ink: #191A1A;         /* Tinte */
   --ink-soft: #3a3936;
   --muted: #74716a;
-  --line: rgba(19, 19, 19, 0.16);
+  --line: rgba(25, 26, 26, 0.16);
   --accent: #009BC1;      /* Akzentfarbe */
-  --dark: #111111;
+  --dark: #191A1A;
   --dark-line: rgba(243, 241, 236, 0.16);
 
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
@@ -490,7 +490,7 @@ a { color: inherit; }
 
 /* ---------- Zeichen neben dem Logo oben links ---------- */
 .site-header .logo { display: inline-flex; align-items: center; gap: 10px; }
-.logo-mark { width: 30px; height: 30px; flex-shrink: 0; }
+.logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
 
 /* ---------- Notenlinien: Schriftzug steht im System ---------- */
 .staff { display: none; }
