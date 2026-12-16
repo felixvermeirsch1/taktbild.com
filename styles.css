@@ -514,3 +514,21 @@ a { color: inherit; }
 /* ---------- Abschnittstitel ohne Buchstaben ---------- */
 .section-head { grid-template-columns: 1fr; }
 .section-note { grid-column: 1; }
+
+/* ---------- Blaue Akzente: Sprachumschalter, Link, Preis, Buttons ---------- */
+.lang-switch { border-color: var(--accent); }
+.lang-switch a[aria-current="page"] { background: var(--accent); color: #ffffff; }
+.text-link { border-bottom-color: var(--accent); }
+.price { border-radius: 10px; }
+.pricing-note .btn,
+.form .btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.pricing-note .btn:hover,
+.form .btn:hover {
+  background: #007a99;
+  border-color: #007a99;
+  color: #ffffff;
+}
